@@ -123,7 +123,7 @@ const ApplyModel = ({ isOpen, onClose, projectTitle, projectId, studentId, token
             formData.append('planFile', planFile);
             formData.append('notes', notes);
 
-            const response = await fetch('http://localhost:5000/api/student/apply-project', {
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/apply-project`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${token}`,

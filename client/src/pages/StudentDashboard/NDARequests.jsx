@@ -50,7 +50,7 @@ const NDARequests = () => {
 
   const fetchNDAs = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/student/ndas', {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/ndas`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -84,7 +84,7 @@ const NDARequests = () => {
       formData.append('applicationId', applicationId);
       formData.append('ndaFile', ndaFile);
 
-      const response = await fetch('http://localhost:5000/api/student/upload-nda', {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/upload-nda`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`

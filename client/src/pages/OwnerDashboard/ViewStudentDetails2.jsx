@@ -100,7 +100,7 @@ const ViewStudentDetails2 = () => {
       setLoading(true)
       setError('')
 
-      const res = await fetch('http://localhost:5000/api/recruiter/applicant-details', {
+      const res = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/applicant-details`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

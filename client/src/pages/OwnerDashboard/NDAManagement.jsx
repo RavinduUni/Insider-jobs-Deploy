@@ -225,7 +225,7 @@ const NDAManagement = () => {
 
   const fetchNDAData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/recruiter/ndas', {
+      const res = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/ndas`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`

@@ -86,7 +86,7 @@ const AuthPage = () => {
         setError('')
     }
 
-    const BASE_URL = isStudent ? 'http://localhost:5000/api/student' : 'http://localhost:5000/api/recruiter'
+    const BASE_URL = isStudent ? `${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student` : `${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter`
     const shouldUseOtpVerification = isRegister && isStudent 
 
 

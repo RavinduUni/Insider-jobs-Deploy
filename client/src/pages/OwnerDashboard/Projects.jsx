@@ -100,7 +100,7 @@ const Projects = () => {
 
       setLoading(true);
 
-      const response = await fetch(`http://localhost:5000/api/projects/${user?._id}`, {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/projects/${user?._id}`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`

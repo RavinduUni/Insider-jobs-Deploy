@@ -100,7 +100,7 @@ const AllApplicant = () => {
       formData.append('applicationId', selectedApplicant._id);
       formData.append('ndaDocument', file);
 
-      const response = await fetch('http://localhost:5000/api/recruiter/send-nda', {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/send-nda`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`

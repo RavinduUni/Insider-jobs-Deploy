@@ -65,7 +65,7 @@ const Dashboard = () => {
     if (!token) return;
 
     try {
-      const response = await fetch('http://localhost:5000/api/student/applied-projects', {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/applied-projects`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`

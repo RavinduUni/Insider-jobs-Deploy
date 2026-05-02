@@ -114,7 +114,7 @@ const ViewStudentDetails = () => {
 
   const fetchStudentProfile = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/api/recruiter/applicant-details`, {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/applicant-details`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -174,7 +174,7 @@ const ViewStudentDetails = () => {
   const getAllFeedbacks = async () => {
     try {
 
-      const response = await fetch(`http://localhost:5000/api/recruiter/applicant-feedbacks`, {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/applicant-feedbacks`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`

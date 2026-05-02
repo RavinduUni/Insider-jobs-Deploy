@@ -19,7 +19,7 @@ const AppContextProvider = ({ children }) => {
     const fetchUserProfile = async () => {
         if (!token) return;
 
-        const endpoint = role === 'student' ? 'http://localhost:5000/api/student/profile' : 'http://localhost:5000/api/recruiter/profile';
+        const endpoint = role === 'student' ? `${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/profile` : `${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/profile`;
 
         try {
             const { success, student, recruiter } = await fetch(endpoint, {
@@ -84,7 +84,7 @@ const AppContextProvider = ({ children }) => {
     //Get All projects
     const fetchAllProjects = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/projects');
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/projects`);
             const data = await response.json();
             setProjects(data.projects);
         } catch (error) {
@@ -95,7 +95,7 @@ const AppContextProvider = ({ children }) => {
     //Get All companies
     const fetchAllCompanies = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/companies');
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/companies`);
             const data = await response.json();
 
             if (data.success) {
@@ -118,7 +118,7 @@ const AppContextProvider = ({ children }) => {
         if (!token) return;
 
         try {
-            const response = await fetch('http://localhost:5000/api/recruiter/project-applicants', {
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/recruiter/project-applicants`, {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -151,7 +151,7 @@ const AppContextProvider = ({ children }) => {
         setFetchingRecommendations(true);
 
         try {
-            const response = await fetch('http://localhost:5000/api/student/recommendations', {
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/recommendations`, {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`

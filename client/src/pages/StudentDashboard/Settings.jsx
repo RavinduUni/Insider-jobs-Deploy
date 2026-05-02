@@ -241,7 +241,7 @@ const Settings = () => {
         formData.append('resume', selectedResumeFile);
       }
 
-      const res = await fetch('http://localhost:5000/api/student/update-profile', {
+      const res = await fetch(`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/student/update-profile`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`
